@@ -1,3 +1,4 @@
+import ClareMark from './ClareMark';
 import React from 'react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
@@ -8,7 +9,6 @@ import {
   LayoutDashboard,
   Bell,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { Logo } from './Logo';
 
@@ -23,7 +23,7 @@ export default function ConversationalHeader({ onNavigate }: ConversationalHeade
         <SidebarTrigger className="-ml-1" />
         <Logo size="sm" />
         <Badge variant="outline" className="gap-1 text-xs">
-          <Sparkles className="w-3 h-3" />
+          <ClareMark className="w-3 h-3" />
           Clare AI
         </Badge>
       </div>

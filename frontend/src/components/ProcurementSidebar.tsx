@@ -1,3 +1,4 @@
+import ClareMark from './ClareMark';
 import React from "react";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -22,7 +23,6 @@ import {
   Settings,
   Bell,
   HelpCircle,
-  Sparkles,
 } from "lucide-react";
 
 // Import your logo
@@ -42,7 +42,7 @@ export default function ProcurementSidebar({
     {
       id: "conversational",
       label: "Clare AI ",
-      icon: Sparkles,
+      icon: ClareMark,
       description: "AI procurement assistant",
       badge: "AI",
     },

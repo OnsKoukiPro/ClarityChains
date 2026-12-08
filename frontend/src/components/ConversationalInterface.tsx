@@ -1,10 +1,11 @@
+import ClareMark from './ClareMark';
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
 import { Card } from './ui/card';
 import { Avatar } from './ui/avatar';
 import { Badge } from './ui/badge';
-import { Send, Sparkles, FileUp, BarChart3, FileText, CheckCircle2, Zap, TrendingUp, Package, Users, ShieldCheck } from 'lucide-react';
+import { Send, FileUp, BarChart3, FileText, CheckCircle2, Zap, TrendingUp, Package, Users, ShieldCheck } from 'lucide-react';
 
 interface Message {
   id: string;
@@ -344,7 +345,7 @@ export default function ConversationalInterface({ onNavigate, onSelectRFX }: Con
                 {message.role === 'assistant' && (
                   <Avatar className="w-8 h-8 flex-shrink-0">
                     <div className="w-full h-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-white" />
+                      <ClareMark className="w-4 h-4 text-white" />
                     </div>
                   </Avatar>
                 )}
@@ -374,7 +375,7 @@ export default function ConversationalInterface({ onNavigate, onSelectRFX }: Con
               <div className="flex gap-4 justify-start">
                 <Avatar className="w-8 h-8 flex-shrink-0">
                   <div className="w-full h-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-white" />
+                    <ClareMark className="w-4 h-4 text-white" />
                   </div>
                 </Avatar>
                 <div className="bg-muted/50 px-4 py-3 rounded-2xl rounded-tl-sm">

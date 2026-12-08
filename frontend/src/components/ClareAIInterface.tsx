@@ -1,3 +1,4 @@
+import ClareMark from './ClareMark';
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
@@ -7,7 +8,6 @@ import { Badge } from './ui/badge';
 import { ScrollArea } from './ui/scroll-area';
 import {
   Send,
-  Sparkles,
   Upload as UploadIcon,
   FileText,
   Image as ImageIcon,
@@ -335,7 +335,7 @@ export default function ClareAIInterface({ onNavigate }: ClareAIInterfaceProps) 
           {/* Welcome Header */}
           <div className="text-center space-y-4">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 mb-4">
-              <Sparkles className="w-10 h-10 text-white" />
+              <ClareMark className="w-10 h-10 text-white" />
             </div>
             <h1 className="text-4xl">Welcome to Clare AI</h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -447,7 +447,7 @@ export default function ClareAIInterface({ onNavigate }: ClareAIInterfaceProps) 
               {message.role === 'assistant' && (
                 <Avatar className="w-10 h-10 flex-shrink-0">
                   <div className="w-full h-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-white" />
+                    <ClareMark className="w-5 h-5 text-white" />
                   </div>
                 </Avatar>
               )}
@@ -489,7 +489,7 @@ export default function ClareAIInterface({ onNavigate }: ClareAIInterfaceProps) 
             <div className="flex gap-4 justify-start">
               <Avatar className="w-10 h-10 flex-shrink-0">
                 <div className="w-full h-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-white" />
+                  <ClareMark className="w-5 h-5 text-white" />
                 </div>
               </Avatar>
               <div className="bg-muted px-4 py-3 rounded-2xl rounded-tl-sm">
