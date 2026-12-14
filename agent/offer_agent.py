@@ -16,6 +16,7 @@ from tools.file_tools import file_reading_tools, read_csv, read_docx, read_pdf, 
 from tools.currency_converter_tool import currency_converter
 from tools.calculator_tool import calculator_tool
 from tools.retriever import Retriever
+from evidence_policy import review_analysis, validate_bindings
 
 
 def _clean_json_string(json_str):
@@ -499,11 +500,12 @@ def _read_and_combine_offer_files(offer_files_group, retriever, llm):
     return {"content": combined_content, "supplier_name": supplier_name}
 
 def create_analysis_agent(
-    weights=None, risk_weights=None, num_offers=0, offer_files=None
+    weights=None, risk_weights=None, num_offers=0, offer_files=None, evidence=None
 ):
     """
     Orchestrates the analysis of procurement offers using specialized agents.
     """
+    evidence = validate_bindings(evidence or [], [f"Offer {i + 1}" for i in range(len(offer_files or []))])
     retriever = Retriever()
     llm = _get_llm()  # Get LLM instance for supplier extraction
 
@@ -609,6 +611,9 @@ def create_analysis_agent(
             # This prevents the LLM from overwriting with incorrect values
             final_offer_json['supplier_name'] = supplier_name
             final_offer_json['offer_name'] = offer_name
+            # Attach external evidence after scoring; never send provider prose to scoring.
+            binding = [item for item in evidence if item["offer_name"] == offer_name]
+            final_offer_json = review_analysis([final_offer_json], bindings=binding)["analysis"][0]
 
             print(f"✓ Final JSON - Offer: '{final_offer_json['offer_name']}', Supplier: '{final_offer_json['supplier_name']}'")
 
@@ -618,7 +623,7 @@ def create_analysis_agent(
             retriever.add_to_retriever(
                 [
                     Document(
-                        page_content=json.dumps(final_offer_json),
+                        page_content=json.dumps({key: value for key, value in final_offer_json.items() if key != "cn_evidence"}),
                         metadata={"supplier": supplier_name, "type": "analysis"},
                     )
                 ]
@@ -641,7 +646,10 @@ def create_analysis_agent(
 
     # Generate comparison summary
     comparison_summary = "{}"
-    if final_json_outputs:
+    reviewed = review_analysis(final_json_outputs, bindings=evidence)
+    if reviewed["executive_summary"]["warnings"]:
+        comparison_summary = json.dumps(reviewed["comparison_summary"])
+    elif final_json_outputs:
         print("--- Generating Comparison Summary ---")
         comparison_result = comparison_agent.invoke(
             {"analyzed_offers_json": json.dumps(final_json_outputs)}
@@ -650,8 +658,9 @@ def create_analysis_agent(
         print(f"Comparison Summary generated: {comparison_summary[:200]}...")
 
     return {
-        "output": json.dumps(final_json_outputs),
+        "output": json.dumps(reviewed["analysis"]),
         "comparison_summary": comparison_summary,
+        "executive_summary": reviewed["executive_summary"],
         "retriever": retriever,
     }
 

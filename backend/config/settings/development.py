@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+AGENT_API_URL = os.environ.get('AGENT_API_URL', 'http://agent:8001')
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-only-insecure-key')
 DEBUG = True

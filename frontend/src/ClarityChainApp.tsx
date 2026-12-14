@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { demoAnalysis } from './components/procurement/demoAnalysis';
 import { SidebarProvider } from './components/ui/sidebar';
 import ProcurementSidebar from './components/ProcurementSidebar';
 import ProcurementHeader from './components/ProcurementHeader';
@@ -15,13 +16,14 @@ import SupplierRecommendation from './components/procurement/SupplierRecommendat
 import RFXCreation from './components/procurement/RFXCreation';
 
 export default function ClarityChainApp() {
+  const [analysisData, setAnalysisData] = useState<any>(demoAnalysis);
   const [currentView, setCurrentView] = useState('conversational');
   const [selectedRFX, setSelectedRFX] = useState(null);
 
   const renderCurrentView = () => {
     switch (currentView) {
       case 'conversational':
-        return <ClareAIInterface onNavigate={setCurrentView} />;
+        return <ClareAIInterface onNavigate={setCurrentView} analysisData={analysisData} onAnalysisChange={setAnalysisData} />;
       case 'dashboard':
         return <RFXDashboard onSelectRFX={setSelectedRFX} onNavigate={setCurrentView} />;
       case 'upload':
@@ -31,15 +33,15 @@ export default function ClarityChainApp() {
       case 'review':
         return <LineItemReview onNavigate={setCurrentView} />;
       case 'analysis':
-        return <AnalysisResults onNavigate={setCurrentView} />;
+        return <AnalysisResults onNavigate={setCurrentView} analysisData={analysisData} onAnalysisChange={setAnalysisData} />;
       case 'report':
-        return <ExecutiveReport onNavigate={setCurrentView} />;
+        return <ExecutiveReport onNavigate={setCurrentView} analysisData={analysisData} />;
       case 'recommendation':
         return <SupplierRecommendation onNavigate={setCurrentView} />;
       case 'create-rfx':
         return <RFXCreation onNavigate={setCurrentView} />;
       default:
-        return <ClareAIInterface onNavigate={setCurrentView} />;
+        return <ClareAIInterface onNavigate={setCurrentView} analysisData={analysisData} onAnalysisChange={setAnalysisData} />;
     }
   };
 

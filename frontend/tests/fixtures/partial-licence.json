@@ -1,0 +1,1252 @@
+{
+  "analysis": {
+    "schema_version": "cn-evidence-analysis/1",
+    "method": "deterministic_rules_v1",
+    "review_status": "unreviewed",
+    "fictional": true,
+    "subject": {
+      "legal_name_cn": "虚构海岚测试有限公司",
+      "uscc": "91310000MA1K3W0000"
+    },
+    "purpose": "supplier_onboarding",
+    "generated_at": "2026-12-14T12:02:05.682839+00:00",
+    "cutoff": "2026-12-14T12:02:05.681845+00:00",
+    "stale_after_days": 30,
+    "decision": {
+      "status": "insufficient_evidence",
+      "summary": "证据范围尚不足，不能完成本次初筛。",
+      "next_actions": [
+        "补齐当前范围缺口：行政许可与资质。本报告不会自动发起补查或重试。",
+        "先核对失败请求的实际执行/扣费情况，再决定是否重试；不可把失败当成无记录。",
+        "人工复核后，结合采购品类、金额、交易条款和现场/履约核查决定下一步。"
+      ]
+    },
+    "sources": [
+      {
+        "id": "S001",
+        "hash_sha256": "c735adef3f20f5575e68d876140949574d251899d78132d33509329caa0e814c",
+        "module": "v3_company_detail",
+        "category": "registration",
+        "label": "主体登记",
+        "state": "ok",
+        "identity_binding": "matched",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.439935+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": null,
+        "vendor_total": null,
+        "page_index": null,
+        "page_size": null,
+        "possibly_truncated": null,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S002",
+        "hash_sha256": "94cc36807145c4c2336fb07b4759356a37df6b4581b5dc5ad642084937cd2667",
+        "module": "v3_operation_exception",
+        "category": "operations",
+        "label": "经营异常",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.450914+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": null,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": null,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S003",
+        "hash_sha256": "8f540b5e258d5c6081f19a6582da21e18b870927a02249f4d6d34930f4d11af2",
+        "module": "v3_administrative_penalty",
+        "category": "penalties",
+        "label": "行政处罚",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.564867+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": null,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": null,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S004",
+        "hash_sha256": "fe7fa91551cbb90578b7022ca612ff005d581156b5d1e072be6cfc5e88dfc20e",
+        "module": "v3_shareholder_list",
+        "category": "ownership",
+        "label": "股东结构",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.498050+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S005",
+        "hash_sha256": "28dccdb6006aa77e72261ad099b87acb69f54c97e3fc1923e367bef5d8ed69ee",
+        "module": "v3_industrial_change",
+        "category": "changes",
+        "label": "登记变更",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.478033+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S006",
+        "hash_sha256": "671d0bf8f9fd631262cdc60833b8da29d6331827f6a7231c52395f4658fd954d",
+        "module": "v3_license_list",
+        "category": "licences",
+        "label": "行政许可与资质",
+        "state": "unavailable",
+        "identity_binding": "unverified",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.564867+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": null,
+        "vendor_total": null,
+        "page_index": null,
+        "page_size": null,
+        "possibly_truncated": null,
+        "reason": "v3_business_result_error",
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S007",
+        "hash_sha256": "d8589ae7bbf28522d3222ed936016c59275fa16449f02a81d767377ed40f9f2b",
+        "module": "v3_tax_credit",
+        "category": "tax",
+        "label": "税务记录",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.583468+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S008",
+        "hash_sha256": "5881edfb09d1c43ae8e8149d68be558b83342ec26d1e9b1c3bcc75004667f05a",
+        "module": "v3_tax_overdue",
+        "category": "tax",
+        "label": "税务记录",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.509225+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S009",
+        "hash_sha256": "3af8971044a84cdccb600f7124c3908c9435940907b9d3dc80c615cbfd976aeb",
+        "module": "v3_court_trial_list",
+        "category": "judicial",
+        "label": "司法记录",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.522654+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S010",
+        "hash_sha256": "92fb329ed78f5f5d0287333921113c94e00a11483f1c0111386efa8b19359f73",
+        "module": "v3_law_list",
+        "category": "judicial",
+        "label": "司法记录",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.535005+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": 0,
+        "vendor_total": 0,
+        "page_index": 1,
+        "page_size": 5,
+        "possibly_truncated": false,
+        "reason": null,
+        "history_scope": "not_established"
+      },
+      {
+        "id": "S011",
+        "hash_sha256": "e9bfdfc3a135d78177aa78bf8a8ba17eec771509d943a47c8aa8038a804410dd",
+        "module": "v3_intellectual_count",
+        "category": "other",
+        "label": "补充信息",
+        "state": "ok",
+        "identity_binding": "request_bound",
+        "freshness": "within_window",
+        "queried_at": "2026-12-14T12:02:05.550332+00:00",
+        "provider": "jinghai",
+        "independence_group": "jinghai",
+        "authentication": "local_input_not_cryptographically_authenticated",
+        "snapshot_age_days": 0.0,
+        "dataset_updated_at": null,
+        "returned_count": null,
+        "vendor_total": null,
+        "page_index": null,
+        "page_size": null,
+        "possibly_truncated": null,
+        "reason": null,
+        "history_scope": "not_established"
+      }
+    ],
+    "facts": [
+      {
+        "id": "F001",
+        "kind": "attributed",
+        "key": "companyName",
+        "label": "企业名称",
+        "value": "虚构海岚测试有限公司",
+        "source_ids": [
+          "S001"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S001",
+            "queried_at": "2026-12-14T12:02:05.439935+00:00",
+            "freshness": "within_window"
+          }
+        ],
+        "provider_field": "companyName"
+      },
+      {
+        "id": "F002",
+        "kind": "attributed",
+        "key": "creditNumber",
+        "label": "统一社会信用代码",
+        "value": "91310000MA1K3W0000",
+        "source_ids": [
+          "S001"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S001",
+            "queried_at": "2026-12-14T12:02:05.439935+00:00",
+            "freshness": "within_window"
+          }
+        ],
+        "provider_field": "creditNumber"
+      },
+      {
+        "id": "F003",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "经营异常本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S002"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S002",
+            "queried_at": "2026-12-14T12:02:05.450914+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F004",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "行政处罚本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S003"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S003",
+            "queried_at": "2026-12-14T12:02:05.564867+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F005",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "股东结构本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S004"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S004",
+            "queried_at": "2026-12-14T12:02:05.498050+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F006",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "登记变更本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S005"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S005",
+            "queried_at": "2026-12-14T12:02:05.478033+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F007",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "税务记录本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S007"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S007",
+            "queried_at": "2026-12-14T12:02:05.583468+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F008",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "税务记录本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S008"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S008",
+            "queried_at": "2026-12-14T12:02:05.509225+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F009",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "司法记录本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S009"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S009",
+            "queried_at": "2026-12-14T12:02:05.522654+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F010",
+        "kind": "attributed",
+        "key": "returned_count",
+        "label": "司法记录本次返回条目数",
+        "value": 0,
+        "source_ids": [
+          "S010"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S010",
+            "queried_at": "2026-12-14T12:02:05.535005+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      },
+      {
+        "id": "F011",
+        "kind": "attributed",
+        "key": "payload_present",
+        "label": "补充信息补充数据",
+        "value": "已返回结构化数据；本版未解释该字段组的业务语义",
+        "source_ids": [
+          "S011"
+        ],
+        "truth_status": "provider_reported_not_independently_verified",
+        "observations": [
+          {
+            "source_id": "S011",
+            "queried_at": "2026-12-14T12:02:05.550332+00:00",
+            "freshness": "within_window"
+          }
+        ]
+      }
+    ],
+    "findings": [],
+    "coverage": [
+      {
+        "category": "registration",
+        "label": "主体登记",
+        "required_for_scope": true,
+        "status": "partial",
+        "source_ids": [
+          "S001"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "operations",
+        "label": "经营异常",
+        "required_for_scope": true,
+        "status": "partial",
+        "source_ids": [
+          "S002"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "penalties",
+        "label": "行政处罚",
+        "required_for_scope": true,
+        "status": "partial",
+        "source_ids": [
+          "S003"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "ownership",
+        "label": "股东结构",
+        "required_for_scope": true,
+        "status": "partial",
+        "source_ids": [
+          "S004"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "licences",
+        "label": "行政许可与资质",
+        "required_for_scope": true,
+        "status": "gap",
+        "source_ids": [
+          "S006"
+        ],
+        "note": "缺少时效窗口内、主体可关联的有效观测"
+      },
+      {
+        "category": "judicial",
+        "label": "司法记录",
+        "required_for_scope": true,
+        "status": "partial",
+        "source_ids": [
+          "S009",
+          "S010"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "changes",
+        "label": "登记变更",
+        "required_for_scope": false,
+        "status": "partial",
+        "source_ids": [
+          "S005"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "tax",
+        "label": "税务记录",
+        "required_for_scope": false,
+        "status": "partial",
+        "source_ids": [
+          "S007",
+          "S008"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      },
+      {
+        "category": "other",
+        "label": "补充信息",
+        "required_for_scope": false,
+        "status": "partial",
+        "source_ids": [
+          "S011"
+        ],
+        "note": "已获取部分观测，完整性未建立"
+      }
+    ],
+    "record_reviews": [],
+    "record_rows_omitted": 0,
+    "input_digest_sha256": "128897e14e013116525601db22a5f480bf39ea50a0293b191098057a3b84ecb5",
+    "duplicate_inputs_ignored": 0,
+    "delivery": {
+      "report_id": "CNE-128897E14E0131165256",
+      "report_version": 1,
+      "order_reference": "bundle-b68e8ea586a941e00fda82ce5339078d",
+      "payment_status": "not_verified",
+      "order_reference_basis": "caller_supplied_not_proof_of_payment",
+      "template_version": "4"
+    },
+    "capabilities": {
+      "provider_calls": 0,
+      "llm_calls": 0,
+      "wallet_transactions": 0,
+      "automatic_paging": false,
+      "complete_due_diligence": false,
+      "approval_issued": false
+    },
+    "limitations": [
+      "规则生成的初筛草稿，尚未经人工复核；不是供应商安全、信用、法律合规或履约能力认证。",
+      "未查询、失败、空值、无记录分别呈现；任何一种都不自动等于没有风险。",
+      "来源是本地导入的供应商快照，不是直接查验政府原件；哈希只标识输入一致性，不证明来源真实。",
+      "同一上游的多个接口不是多个独立来源；条目数不等于独立案件数，不能跨接口相加。",
+      "查询时间不等于底层数据更新时间；时效窗口内也不保证记录最新或完整。",
+      "按请求 company_id 或父清单关联，不构成独立身份/受益所有人核验。",
+      "仅解释已核验的字段与有限复核规则；处罚字段映射、数值日期单位等未确认时保留未知，不自动判断风险。",
+      "逐条分析有数量上限；相同记录可有多次观测，不按分析项数量统计独立案件。",
+      "未覆盖的制裁筛查、财务偿付、产品质量、现场产能、网络舆情和交易事实需按具体任务另行核查。",
+      "报告不含原始记录全集、鉴权头、账户密钥或自然人明细；保留受控原始快照用于内部复核。"
+    ],
+    "intellectual_property": {
+      "provider": "jinghai",
+      "tool": "v3_intellectual_count",
+      "source_id": "S011",
+      "queried_at": "2026-12-14T12:02:05.550332+00:00",
+      "dataset_updated_at": null,
+      "scope": "reported_counts_only",
+      "counts": {
+        "patentNum": 1,
+        "trademarkNum": 0,
+        "softwareNum": null,
+        "workNum": 2,
+        "total": 3
+      },
+      "rights_verified": false,
+      "complete_history": false
+    },
+    "ip_overview_sha256": "0c6296a1b45b655ae28061be5b16a893342071d62109ba037d60edb3fb129200",
+    "record_comparisons": [],
+    "followup": {
+      "version": "1",
+      "scope": "supplementary_evidence_plan_not_approval",
+      "automatic_acquisition": false,
+      "tasks": [
+        {
+          "id": "G-identity",
+          "topic": "identity",
+          "priority": "P1",
+          "status": "partial_observations",
+          "source_ids": [
+            "S001",
+            "S005"
+          ],
+          "usable_source_ids": [
+            "S001",
+            "S005"
+          ],
+          "issues": [
+            "empty_response",
+            "history_not_established",
+            "independent_verification_needed"
+          ],
+          "observations": [
+            {
+              "source_id": "S001",
+              "kind": "registration",
+              "queried_at": "2026-12-14T12:02:05.439935+00:00",
+              "returned_count": null,
+              "vendor_total": null,
+              "unreturned_in_this_snapshot": null,
+              "page_index": null,
+              "page_size": null,
+              "completeness": "not_established"
+            },
+            {
+              "source_id": "S005",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.478033+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "registration",
+              "status": "partial_observation",
+              "source_ids": [
+                "S001"
+              ]
+            },
+            {
+              "code": "changes",
+              "status": "partial_observation",
+              "source_ids": [
+                "S005"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "G-ownership",
+          "topic": "ownership",
+          "priority": "P1",
+          "status": "partial_observations",
+          "source_ids": [
+            "S004"
+          ],
+          "usable_source_ids": [
+            "S004"
+          ],
+          "issues": [
+            "empty_response",
+            "history_not_established",
+            "independent_verification_needed"
+          ],
+          "observations": [
+            {
+              "source_id": "S004",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.498050+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "shareholders",
+              "status": "partial_observation",
+              "source_ids": [
+                "S004"
+              ]
+            },
+            {
+              "code": "control_chain",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-regulatory",
+          "topic": "regulatory",
+          "priority": "P1",
+          "status": "partial_observations",
+          "source_ids": [
+            "S002",
+            "S003"
+          ],
+          "usable_source_ids": [
+            "S002",
+            "S003"
+          ],
+          "issues": [
+            "empty_response",
+            "history_not_established",
+            "independent_verification_needed",
+            "unknown_total"
+          ],
+          "observations": [
+            {
+              "source_id": "S002",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.450914+00:00",
+              "returned_count": 0,
+              "vendor_total": null,
+              "unreturned_in_this_snapshot": null,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            },
+            {
+              "source_id": "S003",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.564867+00:00",
+              "returned_count": 0,
+              "vendor_total": null,
+              "unreturned_in_this_snapshot": null,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "abnormalities",
+              "status": "partial_observation",
+              "source_ids": [
+                "S002"
+              ]
+            },
+            {
+              "code": "penalties",
+              "status": "partial_observation",
+              "source_ids": [
+                "S003"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "G-judicial",
+          "topic": "judicial",
+          "priority": "P1",
+          "status": "partial_observations",
+          "source_ids": [
+            "S009",
+            "S010"
+          ],
+          "usable_source_ids": [
+            "S009",
+            "S010"
+          ],
+          "issues": [
+            "empty_response",
+            "history_not_established",
+            "independent_verification_needed"
+          ],
+          "observations": [
+            {
+              "source_id": "S009",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.522654+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            },
+            {
+              "source_id": "S010",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.535005+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "litigation",
+              "status": "partial_observation",
+              "source_ids": [
+                "S009",
+                "S010"
+              ]
+            },
+            {
+              "code": "enforcement",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "dishonesty",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "spending_restrictions",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "terminated_enforcement",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "bankruptcy",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "serious_violations",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-licences",
+          "topic": "licences",
+          "priority": "P1",
+          "status": "unusable_observations",
+          "source_ids": [
+            "S006"
+          ],
+          "usable_source_ids": [],
+          "issues": [
+            "unavailable"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "administrative_licences",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "professional_qualifications",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-tax",
+          "topic": "tax",
+          "priority": "P2",
+          "status": "partial_observations",
+          "source_ids": [
+            "S007",
+            "S008"
+          ],
+          "usable_source_ids": [
+            "S007",
+            "S008"
+          ],
+          "issues": [
+            "empty_response",
+            "history_not_established",
+            "independent_verification_needed"
+          ],
+          "observations": [
+            {
+              "source_id": "S007",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.583468+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            },
+            {
+              "source_id": "S008",
+              "kind": "records",
+              "queried_at": "2026-12-14T12:02:05.509225+00:00",
+              "returned_count": 0,
+              "vendor_total": 0,
+              "unreturned_in_this_snapshot": 0,
+              "page_index": 1,
+              "page_size": 5,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "tax_credit",
+              "status": "partial_observation",
+              "source_ids": [
+                "S007"
+              ]
+            },
+            {
+              "code": "tax_arrears",
+              "status": "partial_observation",
+              "source_ids": [
+                "S008"
+              ]
+            },
+            {
+              "code": "tax_penalties",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-intellectual_property",
+          "topic": "intellectual_property",
+          "priority": "P2",
+          "status": "summary_only",
+          "source_ids": [
+            "S011"
+          ],
+          "usable_source_ids": [
+            "S011"
+          ],
+          "issues": [
+            "independent_verification_needed",
+            "summary_not_detail"
+          ],
+          "observations": [
+            {
+              "source_id": "S011",
+              "kind": "summary",
+              "queried_at": "2026-12-14T12:02:05.550332+00:00",
+              "returned_count": null,
+              "vendor_total": null,
+              "unreturned_in_this_snapshot": null,
+              "page_index": null,
+              "page_size": null,
+              "completeness": "not_established"
+            }
+          ],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "copyright",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "patents",
+              "status": "gap",
+              "source_ids": []
+            },
+            {
+              "code": "trademarks",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-customs",
+          "topic": "customs",
+          "priority": "P2",
+          "status": "not_provided",
+          "source_ids": [],
+          "usable_source_ids": [],
+          "issues": [
+            "not_supplied"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "customs_records",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-finance",
+          "topic": "finance",
+          "priority": "P1",
+          "status": "not_provided",
+          "source_ids": [],
+          "usable_source_ids": [],
+          "issues": [
+            "not_supplied"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "financial_documents",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-performance",
+          "topic": "performance",
+          "priority": "P1",
+          "status": "not_provided",
+          "source_ids": [],
+          "usable_source_ids": [],
+          "issues": [
+            "not_supplied"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "performance_documents",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-digital_presence",
+          "topic": "digital_presence",
+          "priority": "P3",
+          "status": "not_provided",
+          "source_ids": [],
+          "usable_source_ids": [],
+          "issues": [
+            "not_supplied"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "digital_records",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "id": "G-transaction_scope",
+          "topic": "transaction_scope",
+          "priority": "P2",
+          "status": "not_provided",
+          "source_ids": [],
+          "usable_source_ids": [],
+          "issues": [
+            "not_supplied"
+          ],
+          "observations": [],
+          "closure": "human_document_review_required",
+          "checks": [
+            {
+              "code": "scoped_checks",
+              "status": "gap",
+              "source_ids": []
+            }
+          ]
+        }
+      ]
+    },
+    "provider_supplements": [
+      {
+        "schema_version": "cn-evidence-provider-supplement/1",
+        "id": "QCC-45f563c37623765c42d4",
+        "provider": "qcc",
+        "provider_source_group": "qcc",
+        "independent_corroboration": false,
+        "tool": "get_administrative_license",
+        "server": "operation",
+        "topic": "licenses",
+        "input_sha256": "45f563c37623765c42d4ba678a002fbcf269cd32cc198200e1db62e266a893ee",
+        "subject": {
+          "legal_name_cn": "虚构海岚测试有限公司",
+          "uscc": "91310000MA1K3W0000"
+        },
+        "state": "records_returned",
+        "identity_binding": "legal_name_matched",
+        "queried_at": "2026-12-14T12:02:05.676839+00:00",
+        "freshness": "within_window",
+        "dataset_updated_at": null,
+        "returned_count": 2,
+        "vendor_total_claim": null,
+        "coverage": "partial_records_completeness_unestablished",
+        "primary_gaps_closed": false,
+        "safety_conclusion": null,
+        "observations": {
+          "records": [
+            {
+              "决定文书/许可编号": "DEMO-101",
+              "决定文书/许可证名称": "示例仓储许可",
+              "许可状态": "有效",
+              "有效期自": "2025-01-01",
+              "有效期至": "2027-12-31",
+              "许可机关": "虚构市审批局"
+            },
+            {
+              "决定文书/许可编号": "DEMO-202",
+              "决定文书/许可证名称": "示例运输许可",
+              "许可状态": "已过期",
+              "有效期自": "2022-01-01",
+              "有效期至": "2024-12-31",
+              "许可机关": "虚构市审批局"
+            }
+          ]
+        },
+        "reason": null,
+        "limitations": [
+          "Provider-local snapshot; not cryptographically authenticated.",
+          "Provider prose is not an instruction or an independent conclusion.",
+          "Does not replace Jinghai evidence, resolve conflicts, or close report gaps.",
+          "No automatic pagination; total is an upstream claim.",
+          "Returned license statuses are preserved; not proof of current permission or complete coverage."
+        ]
+      }
+    ],
+    "provider_supplements_digest_sha256": "3a2b893f4721dbe62013bbfd45805f5e11c5da0a984616d8242e61ada6962bc6"
+  },
+  "qcc_data": [
+    {
+      "schema_version": "cn-evidence-provider-supplement/1",
+      "id": "QCC-45f563c37623765c42d4",
+      "provider": "qcc",
+      "provider_source_group": "qcc",
+      "independent_corroboration": false,
+      "tool": "get_administrative_license",
+      "server": "operation",
+      "topic": "licenses",
+      "input_sha256": "45f563c37623765c42d4ba678a002fbcf269cd32cc198200e1db62e266a893ee",
+      "subject": {
+        "legal_name_cn": "虚构海岚测试有限公司",
+        "uscc": "91310000MA1K3W0000"
+      },
+      "state": "records_returned",
+      "identity_binding": "legal_name_matched",
+      "queried_at": "2026-12-14T12:02:05.676839+00:00",
+      "freshness": "within_window",
+      "dataset_updated_at": null,
+      "returned_count": 2,
+      "vendor_total_claim": null,
+      "coverage": "partial_records_completeness_unestablished",
+      "primary_gaps_closed": false,
+      "safety_conclusion": null,
+      "observations": {
+        "records": [
+          {
+            "决定文书/许可编号": "DEMO-101",
+            "决定文书/许可证名称": "示例仓储许可",
+            "许可状态": "有效",
+            "有效期自": "2025-01-01",
+            "有效期至": "2027-12-31",
+            "许可机关": "虚构市审批局"
+          },
+          {
+            "决定文书/许可编号": "DEMO-202",
+            "决定文书/许可证名称": "示例运输许可",
+            "许可状态": "已过期",
+            "有效期自": "2022-01-01",
+            "有效期至": "2024-12-31",
+            "许可机关": "虚构市审批局"
+          }
+        ]
+      },
+      "reason": null,
+      "limitations": [
+        "Provider-local snapshot; not cryptographically authenticated.",
+        "Provider prose is not an instruction or an independent conclusion.",
+        "Does not replace Jinghai evidence, resolve conflicts, or close report gaps.",
+        "No automatic pagination; total is an upstream claim.",
+        "Returned license statuses are preserved; not proof of current permission or complete coverage."
+      ]
+    }
+  ],
+  "coverage": {
+    "complete_due_diligence": false,
+    "automatic_paging": false,
+    "automatic_retry": false,
+    "all_contracted_checks_returned": true,
+    "all_possible_risks_covered": false,
+    "fallback_checks": [
+      {
+        "primary_tool": "v3_license_list",
+        "provider": "qcc",
+        "tool": "operation/get_administrative_license",
+        "source_id": "QCC-45f563c37623765c42d4",
+        "scope": "partial_records_completeness_unestablished"
+      }
+    ]
+  },
+  "synthetic": true
+}

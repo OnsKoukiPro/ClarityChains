@@ -9,10 +9,13 @@ from django.utils import timezone
 from django.conf import settings
 import requests
 import logging
+import json
+from django.db import transaction
 
 from .models import Offer, OfferDocument, Analysis, ChatMessage
 from .serializers import (
-    OfferSerializer, AnalysisSerializer, ChatMessageSerializer
+    OfferSerializer, AnalysisSerializer, ChatMessageSerializer,
+    EvidenceBindingSerializer, EvidenceImportSerializer,
 )
 
 logger = logging.getLogger(__name__)
@@ -82,6 +85,11 @@ class ProcurementViewSet(viewsets.ViewSet):
     @action(detail=False, methods=['post'])
     def analyze(self, request):
         """Analyze staged offers"""
+        evidence = EvidenceBindingSerializer(data=request.data.get('evidence', []), many=True)
+        evidence.is_valid(raise_exception=True)
+        names = [item['offer_name'] for item in evidence.validated_data]
+        if len(set(names)) != len(names):
+            return Response({'error': 'Evidence requires a unique offer_name.'}, status=400)
         try:
             eval_criteria = request.data.get('eval_criteria', '')
             weights = {
@@ -113,6 +121,7 @@ class ProcurementViewSet(viewsets.ViewSet):
             # Call agent API
             agent_data = {
                 'eval_criteria': eval_criteria,
+                'evidence': json.dumps(evidence.validated_data),
                 **weights
             }
 
@@ -142,7 +151,7 @@ class ProcurementViewSet(viewsets.ViewSet):
 
                 return Response(
                     {'error': f'Agent API error: {str(e)}'},
-                    status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                    status=400 if e.response is not None and e.response.status_code == 400 else 502
                 )
 
         except Exception as e:
@@ -160,11 +169,46 @@ class ProcurementViewSet(viewsets.ViewSet):
         return Response(serializer.data)
 
     @action(detail=False, methods=['post'])
+    def evidence(self, request):
+        """Review and persist evidence against one offer in the caller's analysis."""
+        serializer = EvidenceImportSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        values = dict(serializer.validated_data)
+        analysis_id = values.pop('analysis_id')
+        with transaction.atomic():
+            analysis = Analysis.objects.select_for_update().filter(id=analysis_id, user=request.user, status='completed').first()
+            if analysis is None:
+                return Response({'error': 'Completed analysis not found.'}, status=404)
+            offers = analysis.analysis_data
+            if not isinstance(offers, list) or sum(offer.get('offer_name') == values['offer_name'] for offer in offers if isinstance(offer, dict)) != 1:
+                return Response({'error': 'Evidence must identify exactly one offer.'}, status=400)
+            try:
+                response = requests.post(
+                    f'{self.agent_url}/api/review-evidence',
+                    json={'analysis': offers, 'comparison_summary': analysis.comparison_summary, 'evidence': [values]},
+                    timeout=30,
+                )
+                response.raise_for_status()
+                reviewed = response.json()
+                analysis.analysis_data = reviewed['analysis']
+                analysis.comparison_summary = reviewed['comparison_summary']
+                analysis.save(update_fields=['analysis_data', 'comparison_summary', 'updated_at'])
+                return Response(AnalysisSerializer(analysis).data)
+            except requests.exceptions.RequestException as error:
+                return Response({'error': 'Evidence review service unavailable; evidence was not saved.'}, status=400 if error.response is not None and error.response.status_code == 400 else 502)
+
+    @action(detail=False, methods=['post'])
     def chat(self, request):
         """Chat with AI about analysis"""
         try:
             message = request.data.get('message', '')
             analysis_id = request.data.get('analysis_id')
+
+            analysis = None
+            if analysis_id:
+                analysis = Analysis.objects.filter(id=analysis_id, user=request.user, status='completed').first()
+                if analysis is None:
+                    return Response({'error': 'Completed analysis not found.'}, status=404)
 
             if not message:
                 return Response(
@@ -175,7 +219,7 @@ class ProcurementViewSet(viewsets.ViewSet):
             # Call agent API
             agent_response = requests.post(
                 f"{self.agent_url}/api/chat",
-                json={'message': message},
+                json={'message': message, 'analysis': analysis.analysis_data if analysis else []},
                 timeout=60
             )
             agent_response.raise_for_status()

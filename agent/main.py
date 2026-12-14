@@ -9,6 +9,7 @@ import datetime
 import traceback
 
 from offer_agent import create_analysis_agent, create_chat_agent
+from evidence_policy import review_analysis, validate_bindings
 
 # Initialize FastAPI app
 app = FastAPI()
@@ -28,6 +29,16 @@ staged_offers: List[List[str]] = []
 chain_state: Dict[str, Any] = {}
 current_run_dir: str = None
 
+
+@app.post("/api/review-evidence")
+async def review_evidence_api(request: Dict[str, Any]):
+    """Stateless offline review: no wallet, provider API or LLM calls."""
+    try:
+        bindings = validate_bindings(request.get("evidence", []))
+        return review_analysis(request.get("analysis"), request.get("comparison_summary"), bindings)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint for Docker"""
@@ -45,6 +56,24 @@ async def chat_api(request: Dict[str, Any]):
                 content={"role": "assistant", "content": "Please enter a question."}
             )
 
+        # Use caller-scoped saved analysis when supplied, never another user's chain.
+        if "analysis" in request:
+            try:
+                reviewed = review_analysis(request["analysis"])
+            except ValueError as error:
+                raise HTTPException(status_code=400, detail=str(error))
+            summary = reviewed["executive_summary"]
+            if summary["warnings"]:
+                return {"role": "assistant", "content": "\n\n".join([summary["text"], *summary["warnings"]]), "metadata": {"executive_summary": summary}}
+            scoped_agent = create_chat_agent(reviewed["analysis"])
+            result = scoped_agent.invoke({"question": user_text})
+            return {"role": "assistant", "content": result.get("answer", "")}
+
+        if chain_state.get("analysis"):
+            summary = review_analysis(chain_state["analysis"])["executive_summary"]
+            if summary["warnings"]:
+                return {"role": "assistant", "content": "\n\n".join([summary["text"], *summary["warnings"]])}
+
         # If no analysis has been done yet, provide general assistance
         if not chain_state or "chat_agent" not in chain_state:
             return JSONResponse(
@@ -60,6 +89,8 @@ async def chat_api(request: Dict[str, Any]):
 
         return JSONResponse(content={"role": "assistant", "content": answer})
 
+    except HTTPException:
+        raise
     except Exception as e:
         print(f"ERROR in chat_api: {str(e)}")
         print(traceback.format_exc())
@@ -228,6 +259,10 @@ async def trigger_analysis():
             except (ValueError, TypeError) as e:
                 print(f"DEBUG: Could not determine best offer: {e}")
 
+        reviewed = review_analysis(analysis_json, comparison_json)
+        analysis_json = reviewed["analysis"]
+        comparison_json = reviewed["comparison_summary"]
+
         print("DEBUG: Creating chat agent...")
         chat_agent = create_chat_agent(analysis_json, retriever)
 
@@ -289,6 +324,7 @@ async def add_offer_api(files: List[UploadFile] = File(...)):
 @app.post("/api/analyze")
 async def analyze_offers_api(
     eval_criteria: str = Form(""),
+    evidence: str = Form("[]"),
     tco_weight: float = Form(25),
     payment_terms_weight: float = Form(10),
     price_stability_weight: float = Form(5),
@@ -315,6 +351,11 @@ async def analyze_offers_api(
             raise HTTPException(
                 status_code=400, detail="Please add at least one offer for analysis."
             )
+
+        try:
+            evidence_bindings = validate_bindings(json.loads(evidence), [f"Offer {i + 1}" for i in range(len(staged_offers))])
+        except (ValueError, TypeError) as error:
+            raise HTTPException(status_code=400, detail=str(error))
 
         # Verify files exist
         for offer_group in staged_offers:
@@ -354,7 +395,8 @@ async def analyze_offers_api(
             weights=weights,
             risk_weights=risk_weights,
             num_offers=len(staged_offers),
-            offer_files=staged_offers
+            offer_files=staged_offers,
+            evidence=evidence_bindings,
         )
 
         print("Parsing analysis results...")
@@ -403,6 +445,10 @@ async def analyze_offers_api(
         if isinstance(analysis_json, dict) and "error" in analysis_json:
             raise HTTPException(status_code=500, detail=analysis_json["error"])
 
+        reviewed = review_analysis(analysis_json, comparison_json, evidence_bindings)
+        analysis_json = reviewed["analysis"]
+        comparison_json = reviewed["comparison_summary"]
+
         print("Creating chat agent...")
         chat_agent = create_chat_agent(analysis_json, retriever)
 
@@ -423,6 +469,7 @@ async def analyze_offers_api(
                 "message": f"Successfully analyzed {number_of_offers} offers.",
                 "analysis": analysis_json,
                 "comparison_summary": comparison_json,
+                "executive_summary": reviewed["executive_summary"],
             }
         )
 

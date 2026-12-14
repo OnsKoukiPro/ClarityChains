@@ -1,4 +1,5 @@
 import ClareMark from './ClareMark';
+import { agentUrl, chatWithSavedAnalysis } from '../api/evidence';
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
@@ -29,20 +30,24 @@ interface Message {
 
 interface ClareAIInterfaceProps {
   onNavigate?: (view: string) => void;
+  analysisData?: any;
+  onAnalysisChange?: (data: any) => void;
 }
 
 // Fixed apiService to match agent response format
 const apiService = {
   // Send message to agent service (POST format)
-  async sendMessage(message: string) {
+  async sendMessage(message: string, analysisData?: any) {
     console.log('Sending message:', message);
+    if (analysisData?.id) return chatWithSavedAnalysis(analysisData.id, message);
+    const analysis = analysisData?.analysis_data;
 
-    const response = await fetch('http://localhost:8001/api/chat', {
+    const response = await fetch(agentUrl('/api/chat'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({ message, ...(analysis ? { analysis } : {}) }),
     });
 
     if (!response.ok) {
@@ -62,7 +67,7 @@ const apiService = {
       formData.append('files', file);
     });
 
-    const response = await fetch('http://localhost:8001/api/add-offer', {
+    const response = await fetch(agentUrl('/api/add-offer'), {
       method: 'POST',
       body: formData,
     });
@@ -84,7 +89,7 @@ const apiService = {
 
     console.log('Sending files:', files.map(f => ({ name: f.name, size: f.size, type: f.type })));
 
-    const response = await fetch('http://localhost:8001/api/process-files', {
+    const response = await fetch(agentUrl('/api/process-files'), {
       method: 'POST',
       body: formData,
     });
@@ -106,7 +111,7 @@ const apiService = {
       formData.append(key, weights[key].toString());
     });
 
-    const response = await fetch('http://localhost:8001/api/analyze', {
+    const response = await fetch(agentUrl('/api/analyze'), {
       method: 'POST',
       body: formData,
     });
@@ -119,7 +124,7 @@ const apiService = {
   }
 };
 
-export default function ClareAIInterface({ onNavigate }: ClareAIInterfaceProps) {
+export default function ClareAIInterface({ onNavigate, analysisData, onAnalysisChange }: ClareAIInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -170,10 +175,15 @@ export default function ClareAIInterface({ onNavigate }: ClareAIInterfaceProps) 
         response = await apiService.processFilesWithAgent(selectedFiles);
       } else {
         console.log('Sending text message:', input);
-        response = await apiService.sendMessage(input);
+        response = await apiService.sendMessage(input, analysisData);
       }
 
       console.log('Received response:', response);
+      if (Array.isArray(response.metadata?.analysis_data)) {
+        onAnalysisChange?.({ analysis_data: response.metadata.analysis_data, comparison_summary: response.metadata.comparison_summary });
+      } else if (Array.isArray(response.analysis)) {
+        onAnalysisChange?.({ analysis_data: response.analysis, comparison_summary: response.comparison_summary });
+      }
 
       // Handle different response formats from agent
       let responseContent = '';

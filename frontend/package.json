@@ -55,6 +55,7 @@
       },
       "scripts": {
           "dev": "vite --host",
-          "build": "vite build"
+          "build": "vite build",
+          "test:evidence": "node tests/evidence.mjs"
       }
   }
